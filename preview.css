@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap');
+
+:root {
+  color-scheme: light;
+  --bg: #f1f3eb;
+  --ink: #1b3128;
+  --muted: #465e51;
+  --line: #cdd8cd;
+  --primary: #23513f;
+  --on-primary: #fff;
+  --sans: "Manrope", "Segoe UI", sans-serif;
+  --serif: "Prata", Georgia, serif;
+  font: 16px/1.55 var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+}
+*, *::before, *::after { box-sizing: border-box }
+body { margin: 0 }
+[hidden] { display: none !important }
+a { color: inherit; text-underline-offset: .22em }
+button, select { font: inherit }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible {
+  outline: 3px solid #bc6834;
+  outline-offset: 4px;
+}
+img { display: block; width: 100%; height: auto }
+h1, h2, h3, figure, p { margin: 0 }
+h1, h2, h3 { line-height: 1.12 }
+.frame { width: min(1216px, calc(100% - 88px)); margin-inline: auto }
+.notice { padding: .55rem 1rem; text-align: center; font-size: .73rem; font-weight: 700; background: #dce6da; color: #233d31 }
+.header { min-height: 95px; display: flex; align-items: center; gap: 1.75rem; justify-content: space-between }
+.header nav { display: flex; flex-wrap: wrap; gap: .7rem 2rem; font-weight: 650; font-size: .87rem }
+.header nav a, .header-phone, .wordmark { text-decoration: none }
+.header nav a:hover, a.header-phone:hover { text-decoration: underline }
+.header-phone { font-size: .86rem; font-weight: 750 }
+.wordmark { display: inline-flex; align-items: baseline; gap: .7rem; font-weight: 800; font-size: 2rem; line-height: 1.1 }
+.wordmark span { font: 700 .72rem/1.2 var(--sans); color: var(--muted) }
+.location { font-weight: 750; font-size: .84rem; margin-bottom: 1.45rem }
+.lede { max-width: 37ch; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.2rem) }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem 1.35rem; margin-top: 1.8rem }
+.button { display: inline-flex; align-items: center; justify-content: center; background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary); border-radius: .45rem; min-height: 48px; padding: .65rem 1.15rem; text-align: center; font-size: .87rem; font-weight: 800; text-decoration: none; cursor: pointer }
+.button:hover { filter: brightness(.9) }
+.text-link { font-weight: 800; font-size: .88rem }
+.fine { color: var(--muted); font-size: .79rem; margin-top: 1rem }
+.contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; padding-block: 2.25rem 3.2rem; border-top: 1px solid var(--line) }
+.contact p { margin-top: .5rem; color: var(--muted); font-size: .9rem }
+
+.anzhe .wordmark { font-family: var(--serif); font-weight: 400 }
+.anzhe-hero { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; min-height: 526px; background: #e4ece0 }
+.anzhe-intro { padding: clamp(2rem, 5vw, 4.7rem); align-self: center }
+.anzhe h1, .anzhe h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.055em }
+.anzhe h1 { font-size: clamp(2.4rem, 5vw, 4.85rem); line-height: 1.12; margin-bottom: 1.35rem }
+.anzhe h2 { font-size: clamp(1.7rem, 3vw, 2.75rem) }
+.anzhe-figure { position: relative; min-height: 100%; background: #9baa9c }
+.anzhe-figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54% }
+figcaption { position: absolute; bottom: .8rem; right: .8rem; font-size: .67rem; padding: .28rem .5rem; border-radius: .2rem; color: #fff; background: #132920df }
+.visit { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: 2rem; padding-top: .85rem; border-top: 1px solid #b6c5b7; font-size: .82rem; font-weight: 750 }
+.anzhe-services { padding: 3.5rem 0 2.5rem }
+.anzhe-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1.2rem; border: solid var(--line); border-width: 1px 0 }
+.anzhe-grid a { min-height: 110px; display: grid; gap: .4rem; position: relative; padding: 1.1rem 2.65rem 1.1rem 1.1rem; text-decoration: none }
+.anzhe-grid a + a { border-left: 1px solid var(--line) }
+.anzhe-grid a:hover { background: #e4ece0 }
+.anzhe-grid h3 { font-size: 1rem }
+.anzhe-grid span { color: var(--muted); font-size: .88rem }
+.anzhe-grid .arrow { position: absolute; right: 1rem; top: .8rem; color: var(--primary); font-size: 1.3rem }
+
+.cosmic { min-height: 100vh; background: #e8efff; --ink: #111f42; --line: #d4dff8; --muted: #50608c; --primary: #2446d5; --sans: "Golos Text", "Segoe UI", sans-serif; font-family: var(--sans); color: var(--ink) }
+.cosmic .notice { color: #162f83; background: #d5e0ff }
+.cosmic .wordmark { color: #15349f }
+.cosmic-layout { min-height: 580px; display: grid; grid-template-columns: .93fr 1.07fr; border-radius: 2.2rem 2.2rem .55rem 2.2rem; background: #2243c8; padding: clamp(1.2rem, 4.8vw, 4rem); gap: clamp(1.5rem, 5vw, 4.5rem); margin-bottom: 2.5rem; align-items: start; overflow: hidden }
+.cosmic-intro { position: relative; isolation: isolate; color: #fff; padding-top: clamp(.5rem, 3.7vw, 3rem) }
+.cosmic-intro::before { content: ""; z-index: -1; position: absolute; inset: -18% -12% -40% -50%; opacity: .63; pointer-events: none; background: repeating-radial-gradient(ellipse at 42% 78%, transparent 0 43px, #7894ed 44px 45px, transparent 46px 65px); mask-image: radial-gradient(ellipse at 40% 72%, #000, transparent 67%) }
+.cosmic-intro h1 { font-size: clamp(2.5rem, 5.2vw, 4.9rem); font-weight: 700; letter-spacing: -.075em; margin-bottom: 1.2rem }
+.cosmic-intro .lede { color: #e5ebff }
+.cosmic-intro .location { color: #e5ebff }
+.cosmic-meta { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 2.8rem }
+.cosmic-meta div { padding-top: .75rem; border-top: 1px solid #95a9f6; font-size: .84rem }
+.cosmic-meta span { display: block; margin-top: .2rem; color: #e5ebff }
+.booking { position: relative; color: var(--ink); background: #fcfdff; border-radius: 1.35rem 1.35rem .35rem 1.35rem; padding: clamp(1rem, 3vw, 2rem); box-shadow: 0 18px 44px #071e8e44 }
+.booking-top, .book-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem }
+.booking-top { padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 1.25rem }
+.booking-top h2 { font-size: clamp(1.1rem, 2.6vw, 1.7rem) }
+.step { white-space: nowrap; border-radius: 3rem; padding: .32rem .65rem; background: #e7edff; color: #274498; font-size: .73rem; font-weight: 750 }
+.booking form { margin: 0 }
+.booking fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0 }
+.booking legend, .booking h3 { font-weight: 750; font-size: 1.1rem; margin-bottom: .8rem; padding: 0 }
+.booking label, .slot-head { display: block; font-size: .84rem; font-weight: 700; margin-bottom: .3rem }
+.booking select { width: 100%; min-height: 47px; margin-bottom: .85rem; padding-inline: .5rem; border: 1px solid #8799c5; border-radius: .42rem; color: #111f42; background: #fff }
+.book-actions { margin-top: 1rem }
+.book-actions #next { margin-left: auto }
+.secondary { color: var(--primary); background: #fff; border-color: #9baae5 }
+.booking-note { padding-top: 1rem; margin-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem }
+.slots { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem }
+.slots label { position: relative; margin-bottom: 0; cursor: pointer }
+.slots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.slots span { display: block; padding: .5rem .55rem; border-radius: .35rem; border: 1px solid #8799c5; background: #f7f9ff }
+.slots input:checked + span { background: #dae3ff; border-color: var(--primary); color: #162f83 }
+.slots input:focus-visible + span { outline: 3px solid #bc6834; outline-offset: 2px }
+.booking dl { margin: 0 }
+.booking dl div { display: grid; grid-template-columns: 4.6rem 1fr; gap: .5rem; padding: .35rem 0; border-top: 1px solid var(--line); font-size: .88rem }
+.booking dt { color: var(--muted) }
+.booking dd { margin: 0; font-weight: 700 }
+#done p { margin-bottom: 1rem }
+
+.medall { background: #111e1b; --ink: #f1f5ea; --muted: #becfc4; --line: #42514a; --primary: #c4ead6; --on-primary: #122a20; color: var(--ink) }
+.medall .notice { background: #233c34; color: #dfefe6 }
+.medall .wordmark { letter-spacing: .095em; font-weight: 700; font-size: 1.7rem }
+.medall .wordmark span { letter-spacing: 0 }
+.medall .header { border-bottom: 1px solid #566861 }
+.medall-hero { display: grid; grid-template-columns: 1fr 1.12fr; align-items: stretch }
+.medall-intro { align-self: center; padding: clamp(2rem, 5vw, 4.9rem) 1rem clamp(2rem, 5vw, 4.9rem) 0 }
+.medall h1 { font-size: clamp(2.6rem, 5.5vw, 5.1rem); line-height: 1.035; font-weight: 500; letter-spacing: -.082em; margin-bottom: 1.35rem }
+.medall .location { color: #bcdfcc }
+.medall .button { border-radius: 2rem }
+.medall-art { position: relative; overflow: hidden; min-height: 440px; background: #192d24 }
+.medall-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center }
+.medall-location { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .7rem 2rem; border-top: 1px solid #54665e; padding: 1rem 0; color: var(--muted); font-weight: 700; font-size: .82rem }
+.medall-paper { background: #eaf3ed; color: #173227; --muted: #496458; --line: #aabbaf; --primary: #345747; --on-primary: #fff }
+.medall-visit { display: grid; grid-template-columns: .8fr 1.2fr; gap: 1.75rem; padding: 3.8rem 0 3rem }
+.medall-visit .location { color: #3e6654; margin-bottom: .8rem }
+.medall-visit h2 { font-size: clamp(1.9rem, 3.8vw, 3.5rem); margin-bottom: 1rem; letter-spacing: -.06em; font-weight: 600 }
+.medall-list details { border-top: 1px solid var(--line); padding: .85rem 0 }
+.medall-list details:last-child { border-bottom: 1px solid var(--line) }
+.medall-list summary { cursor: pointer; font-weight: 750 }
+.medall-list p { font-size: .89rem; color: var(--muted); padding: .6rem 1rem .2rem }
+.index main { margin: 4rem auto; max-width: 35rem; padding-inline: 1.5rem }
+
+@media (max-width: 850px) {
+  .frame { width: calc(100% - 40px) }
+  .wordmark span { display: none }
+  .anzhe-hero { min-height: 410px }
+  .cosmic-layout { gap: 1.3rem }
+  .cosmic-meta { grid-template-columns: 1fr }
+}
+@media (max-width: 650px) {
+  .frame { width: calc(100% - 28px) }
+  .header { min-height: 64px; gap: .4rem }
+  .header nav { display: none }
+  .header-phone { font-size: .75rem; text-align: right }
+  .wordmark { font-size: 1.65rem }
+  .anzhe-hero, .cosmic-layout, .medall-hero, .medall-visit { grid-template-columns: 1fr }
+  .anzhe-intro { padding: 1.45rem }
+  .anzhe-figure { min-height: clamp(215px, 62vw, 340px) }
+  .anzhe-grid { grid-template-columns: 1fr }
+  .anzhe-grid a { min-height: 0; padding-left: 0 }
+  .anzhe-grid a + a { border-left: 0; border-top: 1px solid var(--line) }
+  .anzhe-services { padding-top: 2.2rem }
+  .cosmic-layout { border-radius: 1.2rem 1.2rem .35rem 1.2rem; padding: 1rem }
+  .cosmic-intro { padding: .9rem .3rem 0 }
+  .cosmic-intro h1 { margin-bottom: .8rem }
+  .cosmic-meta { grid-template-columns: 1fr 1fr; margin-top: 1.3rem }
+  .location { margin-bottom: .65rem }
+  .medall-art { min-height: clamp(220px, 65vw, 380px) }
+  .medall-location { gap: .35rem 1rem }
+  .medall-visit { padding-top: 2rem }
+}

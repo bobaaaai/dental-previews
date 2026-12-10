@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Космик · Демо онлайн-записи</title>
+  <link rel="stylesheet" href="../preview.css">
+  <link rel="icon" href="data:,">
+  <script src="booking.js" defer></script>
+</head>
+<body class="cosmic">
+  <aside class="notice">Демо онлайн-записи · <a href="https://cosmicspb.ru/kontakti/">Контакты клиники</a></aside>
+  <header class="frame header"><a class="wordmark" href="./">Космик<span>Стоматология</span></a><span class="header-phone">Санкт-Петербург, ТК «Космос»</span></header>
+  <main class="frame cosmic-layout">
+    <section class="cosmic-intro" aria-labelledby="headline">
+      <p class="location">Клиника на Типанова</p>
+      <h1 id="headline">Выберите<br>время приёма</h1>
+      <p class="lede">Проверьте, как выглядит запись с телефона. Выберите услугу, врача и удобное время.</p>
+      <div class="cosmic-meta">
+        <div><strong>Адрес</strong><span>ул. Типанова, 27/39, 2 этаж</span></div>
+        <div><strong>Часы работы</strong><span>Ежедневно, 10:00–22:00</span></div>
+      </div>
+    </section>
+    <section class="booking" aria-labelledby="book-title">
+      <div class="booking-top"><h2 id="book-title">Демо записи</h2><span class="step" id="step">Шаг 1 из 3</span></div>
+      <form id="booking-form">
+        <fieldset id="service-step">
+          <legend>Услуга и врач</legend>
+          <label for="service">Услуга</label>
+          <select id="service" required><option>Консультация стоматолога</option><option>Профессиональная гигиена</option><option>Детская стоматология</option></select>
+          <label for="doctor">Врач</label>
+          <select id="doctor" required></select>
+        </fieldset>
+        <fieldset id="time-step" hidden disabled>
+          <legend tabindex="-1">День и время</legend>
+          <div class="slot-head">День</div><div class="slots" id="days"></div>
+          <div class="slot-head">Время</div><div class="slots" id="times"></div>
+          <p class="fine">Время указано по Санкт-Петербургу.</p>
+        </fieldset>
+        <div id="confirm-step" hidden>
+          <h3 tabindex="-1">Проверьте запись</h3>
+          <dl id="summary"></dl>
+        </div>
+        <div class="book-actions"><button type="button" id="back" class="button secondary" hidden>Назад</button><button type="submit" class="button" id="next">Выбрать время</button></div>
+      </form>
+      <div id="done" hidden><h3 tabindex="-1">Вы прошли пробную запись</h3><p id="result"></p><p><strong>Пример напоминания</strong><br><span id="reminder"></span></p><button class="button secondary" id="reset" type="button">Начать заново</button></div>
+      <p class="booking-note">Врачи и слоты тестовые. Демо не отправляет данные и не создаёт запись.</p>
+    </section>
+  </main>
+</body>
+</html>
