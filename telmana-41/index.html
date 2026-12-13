@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Тельмана 41 — пример онлайн-записи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172e31;--green:#1f514b;--sage:#d6e8df;--line:#c5d5cd;--muted:#48635e;--base:#f3f8f5;--white:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--base);font:16px/1.55 Manrope,Arial,sans-serif}a{color:inherit}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid #337c72;outline-offset:3px}.wrap{width:min(1220px,calc(100% - 88px));margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{min-height:77px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:800;text-decoration:none}.mark{background:var(--green);color:white;width:38px;height:38px;border-radius:12px 12px 12px 4px;display:grid;place-items:center;line-height:1;font-size:20px}.tag{font-size:13px;color:var(--muted);padding:4px 11px;background:var(--base);border-radius:100px;border:1px solid var(--line)}.shell{display:grid;grid-template-columns:1fr .95fr;gap:clamp(34px,6vw,82px);padding:54px 0 64px;align-items:start}.address{margin:0 0 17px;color:var(--muted);font-size:14px}.intro h1{font-size:clamp(47px,7vw,98px);line-height:.98;font-weight:800;letter-spacing:-.083em;margin:0 0 21px}.intro h1 span{display:block;color:var(--green)}.lead{max-width:380px;color:var(--muted);margin:0 0 20px;font-size:clamp(16px,1.5vw,19px)}.intro figure{margin:0}.intro img{width:100%;height:clamp(195px,26vw,340px);object-fit:cover;object-position:center 57%;border-radius:15px 15px 80px 15px;display:block;background:var(--sage)}.intro figcaption{font-size:12px;color:var(--muted);margin-top:7px}.jump{display:none}.deck{background:#fff;border:1px solid var(--line);border-radius:19px;padding:clamp(21px,3vw,34px);box-shadow:0 18px 38px #123c2a0d}.deck h2{font-size:clamp(25px,3.5vw,42px);line-height:1.04;letter-spacing:-.055em;margin:0 0 11px}.notice{font-size:13px;color:var(--muted);margin:0 0 23px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;padding:0;margin:0 0 21px;counter-reset:step}.steps li{counter-increment:step;border-top:3px solid var(--line);padding-top:7px;font-size:12px;color:var(--muted);font-weight:700}.steps li:before{content:counter(step) '. ';color:inherit}.steps li[aria-current=step]{border-color:var(--green);color:var(--green)}fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-size:14px;font-weight:800;margin:0 0 8px;padding:0}.choices{display:flex;gap:7px;flex-wrap:wrap}.choice{position:relative;display:inline-flex;min-width:0}.choice input{position:absolute;width:1px;height:1px;opacity:0}.choice span{border:1px solid var(--line);border-radius:8px;display:inline-flex;align-items:center;padding:8px 11px;min-height:40px;font-size:13px;cursor:pointer}.choice input:checked+span{background:var(--sage);border-color:#5d9083;font-weight:800}.doctors{display:grid}.doctors .choice span{width:100%;min-height:46px}.dates .choice{flex:1}.dates .choice span{width:100%;justify-content:center;white-space:nowrap}.button{background:var(--green);color:white;text-decoration:none;min-height:46px;border:1px solid var(--green);border-radius:8px;padding:10px 15px;font-weight:800;width:100%;text-align:center}.button:hover{background:#28665e}.summary{display:block;background:var(--base);border-left:3px solid #558478;padding:11px 12px;font-size:13px;margin:12px 0 0}.summary:empty{display:none}footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}@media(max-width:800px){.wrap{width:calc(100% - 40px)}header .wrap{min-height:64px}.shell{grid-template-columns:1fr;padding:31px 0 42px;gap:27px}.intro h1{font-size:clamp(39px,13vw,82px)}.intro img{height:clamp(160px,35vw,260px)}.jump{display:inline-flex;width:auto;margin-bottom:16px}.deck{padding:20px}.address{margin-bottom:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#"><span class="mark" aria-hidden="true">41</span> Тельмана 41</a><span class="tag">Демо для клиники</span></div></header>
+<main class="wrap shell">
+<section class="intro"><p class="address">Санкт-Петербург, ул. Тельмана, 41 к. 1</p><h1>Запись <span>к стоматологу</span></h1><p class="lead">Выберите направление, врача и удобное время.</p><a class="button jump" href="#booking">Перейти к выбору времени</a><figure><img src="hero.webp" alt="" fetchpriority="high"><figcaption>Иллюстрация для макета</figcaption></figure></section>
+<section class="deck" id="booking" aria-labelledby="booking-title"><h2 id="booking-title">Выберите приём</h2><p class="notice">Специалисты и время приведены для примера. Форма ничего не отправляет.</p>
+<ol class="steps" aria-label="Шаги записи"><li aria-current="step">Направление</li><li>Врач</li><li>Время</li></ol>
+<form id="booking-form">
+<fieldset><legend>Направление</legend><div class="choices" id="services"></div></fieldset>
+<fieldset><legend>Врач</legend><div class="choices doctors" id="doctors"></div></fieldset>
+<fieldset><legend>День</legend><div class="choices dates" id="dates"></div></fieldset>
+<fieldset><legend>Время</legend><div class="choices" id="times"></div></fieldset>
+<button class="button">Проверить запись</button><output class="summary" id="summary" aria-live="polite"></output>
+</form></section>
+</main>
+<footer><div class="wrap"><span>Интерактивный макет для медицинского центра «Тельмана 41»</span><a href="https://implantant.ru/" rel="noreferrer">Текущий сайт клиники</a></div></footer>
+<script>
+const services = ['Терапия', 'Имплантация', 'Гигиена'];
+const specialists = [
+  ['Стоматолог-терапевт · врач 1','Стоматолог-терапевт · врач 2'],
+  ['Хирург-имплантолог · врач 1','Хирург-имплантолог · врач 2'],
+  ['Гигиенист · врач 1','Гигиенист · врач 2']
+];
+const days = ['Понедельник','Вторник','Среда'];
+const times = [['10:30','12:00','16:30'],['09:30','14:00','18:00'],['11:00','13:30','17:00']];
+const form = document.querySelector('#booking-form');
+const summary = document.querySelector('#summary');
+const steps = [...document.querySelectorAll('.steps li')];
+function renderChoices(target, name, values) {
+  document.getElementById(target).replaceChildren(...values.map((value, index) => {
+    const label = document.createElement('label');
+    label.className = 'choice';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = name;
+    input.value = String(index);
+    input.checked = index === 0;
+    const caption = document.createElement('span');
+    caption.textContent = value;
+    label.append(input, caption);
+    return label;
+  }));
+}
+function selections() { return new FormData(form); }
+function renderTimes() {
+  const values = selections();
+  const schedule = (Number(values.get('day')) + Number(values.get('doctor'))) % times.length;
+  renderChoices('times', 'time', times[schedule]);
+  return times[schedule];
+}
+renderChoices('services', 'service', services);
+renderChoices('doctors', 'doctor', specialists[0]);
+renderChoices('dates', 'day', days);
+renderTimes();
+form.addEventListener('change', event => {
+  const choice = selections();
+  const field = event.target.name;
+  if (field === 'service') renderChoices('doctors', 'doctor', specialists[choice.get('service')]);
+  if (field !== 'time') renderTimes();
+  summary.textContent = '';
+  steps.forEach((step, index) => {
+    if (index === (field === 'service' ? 0 : field === 'doctor' ? 1 : 2)) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  });
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const choice = selections();
+  const schedule = (Number(choice.get('day')) + Number(choice.get('doctor'))) % times.length;
+  summary.textContent = 'Пример записи: ' + services[choice.get('service')] + ', ' + days[choice.get('day')].toLowerCase() + ' в ' + times[schedule][choice.get('time')] + '. Специалист: ' + specialists[choice.get('service')][choice.get('doctor')] + '.';
+});
+</script>
+</body></html>

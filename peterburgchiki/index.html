@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ПетербургЧики — макет сайта бара</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--base:#101b32;--paper:#f9e9d8;--accent:#ff8c9c;--soft:#bdbdd0;--line:#52607a;--panel:#192845}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--base);color:var(--paper);font:16px/1.55 'Golos Text',Arial,sans-serif}a{color:inherit}button,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:4px}.wrap{width:min(1200px,calc(100% - 88px));margin:auto}header{background:#101b32;border-bottom:1px solid #ffffff24}header .wrap{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}.wordmark{font-weight:700;text-decoration:none}.wordmark span{color:var(--accent);margin-right:8px}.nav{display:flex;gap:26px;align-items:center}.nav a{text-decoration:none}.demo{color:var(--soft);font-size:13px}.hero{position:relative;display:grid;align-items:center;min-height:640px;isolation:isolate;border-bottom:1px solid #ffffff24;background:#141d3c}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 51%;z-index:-2}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d1936 0%,#0d1936d4 26%,#0d193636 64%,#0d19360c 100%);z-index:-1}.hero .wrap{padding:80px 0}.address{margin:0 0 25px;color:#ffe4eb;font-size:15px}.hero h1{font-family:Unbounded,Arial,sans-serif;font-size:clamp(43px,8.3vw,115px);font-weight:800;line-height:1.04;letter-spacing:-.08em;margin:0 0 26px}.hero h1 span{display:block;color:var(--accent)}.hero p:not(.address){max-width:390px;margin:0 0 29px}.actions{display:flex;gap:12px;flex-wrap:wrap}.button{background:var(--accent);color:#242039;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid transparent;border-radius:4px;padding:12px 19px;font-weight:700;min-height:48px}.button.ghost{background:#0d19365e;color:var(--paper);border-color:#f9e9d881}.lower{padding:78px 0 95px;display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(36px,8vw,112px)}h2{font:700 clamp(28px,4.2vw,54px)/1.13 Unbounded,Arial,sans-serif;letter-spacing:-.05em;margin:0 0 23px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button{border:1px solid var(--line);border-radius:100px;background:transparent;color:var(--paper);padding:7px 15px}.tabs button[aria-pressed=true]{background:var(--paper);color:var(--base);border-color:var(--paper)}.entries{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.entries li{padding:13px 0;border-bottom:1px solid var(--line)}.entries strong,.entries small{display:block}.entries small,.note{color:var(--soft);font-size:13px}.book{background:var(--panel);padding:29px;border-top:3px solid var(--accent);align-self:start}.book h2{font-size:clamp(25px,3vw,38px)}.book form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.book label{display:grid;gap:5px;font-size:14px;min-width:0}.book label:first-child,.book .button,.book output{grid-column:1/-1}.book .button{margin-top:5px}.book select{background:#101b32;border:1px solid var(--line);border-radius:4px;color:var(--paper);padding:11px;width:100%;min-height:44px}.book output:empty{display:none}.book output{padding:10px 12px;background:#101b32;border-left:3px solid var(--accent);font-size:14px}footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--soft)}footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}@media(max-width:740px){.wrap{width:calc(100% - 40px)}header .wrap{min-height:62px}.nav{gap:15px;font-size:14px}.nav a:first-child{display:none}.hero{min-height:580px;align-items:end}.hero .wrap{padding:62px 0 48px}.hero img{object-position:68% center}.hero:after{background:linear-gradient(0deg,#101b32 0%,#101b32d8 36%,#101b320b 88%)}.hero h1{font-size:clamp(44px,12vw,76px)}.address{margin-bottom:13px}.lower{grid-template-columns:1fr;padding:48px 0;gap:38px}.book{padding:22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="wordmark" href="#"><span>✦</span>ПетербургЧики</a><nav class="nav" aria-label="Разделы"><a href="#menu">Меню</a><a href="#book">Бронь</a></nav><span class="demo">Макет</span></div></header>
+<main>
+<section class="hero"><img src="hero.webp" alt="" fetchpriority="high"><div class="wrap"><p class="address">Санкт-Петербург, Разъезжая, 26–28Б</p><h1>Петербург<span>Чики</span></h1><p>Коктейли, кухня и вечера на Разъезжей.</p><div class="actions"><a class="button" href="#book">Выбрать столик</a><a class="button ghost" href="#menu">Смотреть меню</a></div></div></section>
+<div class="lower wrap">
+<section id="menu"><h2>Меню</h2><div class="tabs" aria-label="Категории меню"><button type="button" data-menu="bar" aria-pressed="true">Бар</button><button type="button" data-menu="food" aria-pressed="false">Кухня</button></div><ul class="entries" id="entries" aria-live="polite"></ul><p class="note">Подборка для макета. Состав и цены можно уточнить перед запуском.</p></section>
+<section class="book" id="book"><h2>Бронь столика</h2><form id="reserve"><label>День<select name="day"><option>Пятница</option><option>Суббота</option><option>Воскресенье</option></select></label><label>Гости<select name="guests"><option>2</option><option>3</option><option>4</option><option>6</option></select></label><label>Время<select name="time"><option>18:30</option><option>19:30</option><option>20:30</option><option>21:00</option></select></label><button class="button">Проверить бронь</button><output id="result" aria-live="polite"></output></form><p class="note">Время демонстрационное. Бронь в бар не отправляется.</p></section>
+</div></main>
+<footer><div class="wrap"><span>Дизайн-концепция для бара «ПетербургЧики»</span><a href="https://bar-peterburgchiki.clients.site/" rel="noreferrer">Текущая страница бара</a></div></footer>
+<script>
+const menu = {
+  bar: [['Французский поцелуй','Джин и вишнёвый сок'],['Кактус','Текила и лимон'],['Фудзияма','Водка, текила и вино']],
+  food: [['Закуски','К блюдам и напиткам'],['Горячие блюда','Для тех, кто пришёл поужинать'],['Блюда на компанию','Для общего стола']]
+};
+const entries = document.querySelector('#entries');
+const tabs = document.querySelectorAll('[data-menu]');
+function showMenu(key) {
+  tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.menu === key)));
+  entries.replaceChildren(...menu[key].map(([name, description]) => {
+    const row = document.createElement('li');
+    const title = document.createElement('strong');
+    const detail = document.createElement('small');
+    title.textContent = name;
+    detail.textContent = description;
+    row.append(title, detail);
+    return row;
+  }));
+}
+tabs.forEach(tab => tab.addEventListener('click', () => showMenu(tab.dataset.menu)));
+showMenu('bar');
+const reserve = document.querySelector('#reserve');
+const result = document.querySelector('#result');
+reserve.addEventListener('change', () => { result.textContent = ''; });
+reserve.addEventListener('submit', event => {
+  event.preventDefault();
+  const choice = new FormData(reserve);
+  result.textContent = 'Пример брони: ' + choice.get('day').toLowerCase() + ' в ' + choice.get('time') + ', гостей: ' + choice.get('guests') + '.';
+});
+</script>
+</body></html>
