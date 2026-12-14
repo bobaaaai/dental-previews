@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9ebf2">
+<meta name="robots" content="noindex,nofollow">
+<title>Tirex — запись на шиномонтаж</title>
+<style>
+:root{color-scheme:light;--surface:#e9ebf2;--ink:#13172b;--muted:#50566c;--accent:#3237cd;--line:#cbd0df;--white:#fafaff;--lime:#e2fc74}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/1.5 "Segoe UI",Arial,sans-serif}
+a{color:inherit;text-underline-offset:.25em}a:hover{color:var(--accent)}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #6c64fa;outline-offset:3px}
+.skip{position:absolute;top:10px;left:10px;z-index:6;background:white;padding:10px;transform:translateY(-160%)}
+.skip:focus{transform:none}
+.wrap{width:min(1360px,100%);margin:auto;padding-inline:clamp(20px,4.6vw,72px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:77px;border-bottom:1px solid var(--line)}
+.brand{display:block;width:clamp(50px,7vw,65px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.map{font-size:.87rem;text-align:right;font-weight:650}
+main{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(24px,4.4vw,70px);padding-block:clamp(28px,4.8vw,68px)}
+.hero{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.kind{font-size:.93rem;font-weight:700;color:var(--accent);margin:0 0 17px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(3.2rem,6.1vw,5.75rem);font-weight:580;line-height:1.04;letter-spacing:-.065em}
+h1 span{display:block}
+.lead{margin-top:22px;color:var(--muted);max-width:31ch;font-size:clamp(1rem,1.5vw,1.24rem)}
+.info{margin-block:33px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-block:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+.info div{padding:12px 9px 14px 0}
+.info div+div{padding-left:16px;border-left:1px solid var(--line)}
+.info strong{display:block;color:var(--ink);font-weight:780;font-size:clamp(1.05rem,2.4vw,1.66rem);letter-spacing:-.05em;line-height:1.28}
+.hours{color:var(--ink);background:var(--lime);padding:9px 13px;border-radius:4px;font-size:.85rem;font-weight:720;margin-top:18px}
+.panel{padding:clamp(16px,2.6vw,32px);border:1px solid #d6d9e7;border-radius:18px;background:var(--white);box-shadow:0 20px 48px #25295512;min-width:0}
+.panelHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:19px}
+h2{font-size:clamp(1.52rem,2.7vw,2.25rem);font-weight:800;letter-spacing:-.06em;line-height:1.1;text-wrap:balance}
+.demo{background:var(--lime);padding:4px 10px;border-radius:100px;font-size:.75rem;font-weight:750}
+fieldset{border:0;padding:0;margin:0 0 17px;min-width:0}
+legend{font-weight:750;font-size:.87rem;margin:0 0 8px;padding:0}
+.days,.slots,.periods{display:grid;gap:7px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.periods{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:9px}
+.choice,.period{background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:48px;padding:5px 2px;line-height:1.16;font-variant-numeric:tabular-nums;font-weight:750;font-size:.91rem}
+.choice small{display:block;color:var(--muted);font-size:.7rem;font-weight:550;margin-top:3px}
+.period{min-height:44px;font-size:.76rem}
+.choice:hover:not(:disabled),.period:hover{border-color:var(--accent);background:#eff0ff}
+.choice[aria-pressed=true],.choice[aria-pressed=true]:hover{border-color:var(--accent);background:var(--accent);color:white}
+.period[aria-pressed=true]{border-color:#989de6;background:#e6e8ff;color:#282bad}
+.choice[aria-pressed=true] small{color:white}
+.choice:disabled{background:#e8eaf2;color:#596076;cursor:default}
+.bookingFooter{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:9px}
+.selected{font-size:.87rem;min-height:1.4em}
+.confirm,.close{border:0;border-radius:8px;background:var(--accent);color:white;font-weight:720;min-height:47px;padding:9px 13px}
+.confirm:hover:not(:disabled),.close:hover{background:#2429b1}
+.confirm:disabled{background:#e7e8f4;color:#555a72;cursor:default}
+.note{font-size:.76rem;color:var(--muted);line-height:1.4}
+.siteEnd{border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);padding-block:14px 18px}
+dialog{max-width:min(420px,calc(100% - 32px));border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:14px;padding:24px;overscroll-behavior:contain}
+dialog::backdrop{background:#111529a8}
+dialog p{margin-block:12px}
+dialog .close{margin-top:4px;width:100%}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:23px}.lead{margin-top:10px}.info{margin-top:17px}.hours{margin-top:10px}header{min-height:61px}.hero .kind{margin-bottom:9px}h1{font-size:clamp(2.5rem,9.3vw,4.5rem)}}
+@media(max-width:365px){.wrap{padding-inline:13px}.panel{padding:13px}.days,.slots,.periods{gap:4px}.choice{font-size:.84rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#booking">Перейти к записи</a>
+<div class="wrap">
+<header><img class="brand" src="logo.webp" alt="Tirex" width="65" height="65"><a class="map" href="https://2gis.ru/spb/firm/70000001083865133">Одоевского, 10 лит. А <span aria-hidden="true">↗</span></a></header>
+<main id="main">
+<section class="hero" aria-labelledby="headline">
+<p class="kind">Шиномонтаж на Васильевском острове</p>
+<h1 id="headline"><span>Шиномонтаж</span><span>по записи</span></h1>
+<p class="lead">Выберите день и свободное время для смены колёс.</p>
+<div class="info"><div><strong>20 минут</strong>на автомобиль</div><div><strong>2 места</strong>на каждое время</div></div>
+<p class="hours">Ежедневно с 9:00 до 21:00</p>
+</section>
+<section class="panel" id="booking" aria-labelledby="booking-title">
+<div class="panelHead"><h2 id="booking-title">Выберите время</h2><span class="demo">Демо</span></div>
+<fieldset><legend id="day-legend">Дата</legend><div class="days" id="days"></div></fieldset>
+<fieldset><legend>Время по Москве</legend><div class="periods" id="periods"></div><div class="slots" id="slots"></div></fieldset>
+<div class="bookingFooter">
+<p class="selected" id="selection" role="status">Выберите свободное время</p>
+<button type="button" class="confirm" id="confirm" disabled>Подтвердить демозапись</button>
+<p class="note">Занятость показана для примера. Заявка в шиномонтаж не отправляется.</p>
+</div>
+<noscript><p>Для выбора даты и времени включите JavaScript.</p></noscript>
+</section>
+</main>
+<footer class="siteEnd"><span translate="no">Tirex</span> · Санкт-Петербург</footer>
+</div>
+<dialog id="result" aria-labelledby="result-title">
+<h2 id="result-title">Демозапись создана</h2>
+<p id="receipt"></p><p class="note">Это пример подтверждения. Tirex заявку не получил.</p>
+<form method="dialog"><button class="close">Закрыть</button></form>
+</dialog>
+<script>
+const days = document.querySelector('#days');
+const periods = document.querySelector('#periods');
+const slots = document.querySelector('#slots');
+const month = document.querySelector('#day-legend');
+const selection = document.querySelector('#selection');
+const confirm = document.querySelector('#confirm');
+const result = document.querySelector('#result');
+const receipt = document.querySelector('#receipt');
+const moscow = { timeZone: 'Europe/Moscow' };
+const dayNumber = new Intl.DateTimeFormat('ru-RU', { ...moscow, day: 'numeric' });
+const weekday = new Intl.DateTimeFormat('ru-RU', { ...moscow, weekday: 'short' });
+const monthName = new Intl.DateTimeFormat('ru-RU', { ...moscow, month: 'long' });
+const fullDay = new Intl.DateTimeFormat('ru-RU', { ...moscow, day: 'numeric', month: 'long', weekday: 'long' });
+const clock = new Intl.DateTimeFormat('ru-RU', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit' });
+const periodStarts = [9 * 60, 13 * 60, 17 * 60];
+const samples = [2, 1, 0, 2, 2, 0, 1, 2, 2, 1, 2, 2];
+const schedule = Array.from({ length: 5 }, (_, dayIndex) => ({
+  date: new Date(Date.now() + (dayIndex + 1) * 86400000),
+  periods: periodStarts.map((start, periodIndex) =>
+    Array.from({ length: 12 }, (_, slotIndex) => ({
+      time: clock.format((start + slotIndex * 20) * 60000),
+      places: samples[(slotIndex + dayIndex + periodIndex) % samples.length],
+    })),
+  ),
+}));
+let selectedDay = 0;
+let selectedPeriod = 0;
+let selectedTime = null;
+
+function choice(primary, secondary, accessibleName) {
+  const button = document.createElement('button');
+  const label = document.createElement('small');
+  button.type = 'button';
+  button.className = 'choice';
+  button.textContent = primary;
+  label.textContent = secondary;
+  button.append(label);
+  button.setAttribute('aria-label', accessibleName);
+  return button;
+}
+
+function pressOnly(container, active) {
+  for (const child of container.children) {
+    child.setAttribute('aria-pressed', String(child === active));
+  }
+}
+
+function updateSelection() {
+  selection.textContent = selectedTime
+    ? fullDay.format(schedule[selectedDay].date) + ', ' + selectedTime.time
+    : 'Выберите свободное время';
+  confirm.disabled = !selectedTime;
+}
+
+function renderTimes() {
+  slots.replaceChildren();
+  for (const appointment of schedule[selectedDay].periods[selectedPeriod]) {
+    const places = ['Занято', '1 место', '2 места'][appointment.places];
+    const button = choice(appointment.time, places, appointment.time + ', ' + places);
+    button.disabled = appointment.places === 0;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      selectedTime = appointment;
+      pressOnly(slots, button);
+      updateSelection();
+    });
+    slots.append(button);
+  }
+  updateSelection();
+}
+
+for (const [index, day] of schedule.entries()) {
+  const button = choice(dayNumber.format(day.date), weekday.format(day.date), fullDay.format(day.date));
+  button.setAttribute('aria-pressed', String(index === selectedDay));
+  button.addEventListener('click', () => {
+    if (selectedDay === index) return;
+    selectedDay = index;
+    selectedTime = null;
+    pressOnly(days, button);
+    month.textContent = 'Дата · ' + monthName.format(day.date);
+    renderTimes();
+  });
+  days.append(button);
+}
+
+for (const [index, start] of periodStarts.entries()) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'period';
+  button.textContent = clock.format(start * 60000) + '–' + clock.format((start + 240) * 60000);
+  button.setAttribute('aria-pressed', String(index === selectedPeriod));
+  button.addEventListener('click', () => {
+    if (selectedPeriod === index) return;
+    selectedPeriod = index;
+    selectedTime = null;
+    pressOnly(periods, button);
+    renderTimes();
+  });
+  periods.append(button);
+}
+
+confirm.addEventListener('click', () => {
+  if (!selectedTime || selectedTime.places === 0) return;
+  receipt.textContent = fullDay.format(schedule[selectedDay].date) + ', ' + selectedTime.time + ' · Одоевского, 10 лит. А';
+  selectedTime.places -= 1;
+  selectedTime = null;
+  renderTimes();
+  result.showModal();
+});
+result.addEventListener('close', () => slots.querySelector('button:not(:disabled)')?.focus());
+month.textContent = 'Дата · ' + monthName.format(schedule[selectedDay].date);
+renderTimes();
+</script>
+</body>
+</html>
