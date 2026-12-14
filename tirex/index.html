@@ -48,6 +48,11 @@ legend{font-weight:750;font-size:.87rem;margin:0 0 8px;padding:0}
 .period[aria-pressed=true]{border-color:#989de6;background:#e6e8ff;color:#282bad}
 .choice[aria-pressed=true] small{color:white}
 .choice:disabled{background:#e8eaf2;color:#596076;cursor:default}
+[hidden]{display:none!important}
+.bayList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.saved{background:#e8ebfd;border:1px solid #c0c6ed;border-radius:8px;padding:12px;margin:0 0 16px;display:grid;gap:8px}
+.saved p{font-size:.87rem}
+.secondary{background:transparent;color:var(--ink);border:1px solid #8a93bb;border-radius:7px;padding:8px 11px;min-height:44px;font-weight:650}
 .bookingFooter{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:9px}
 .selected{font-size:.87rem;min-height:1.4em}
 .confirm,.close{border:0;border-radius:8px;background:var(--accent);color:white;font-weight:720;min-height:47px;padding:9px 13px}
@@ -71,18 +76,24 @@ dialog .close{margin-top:4px;width:100%}
 <section class="hero" aria-labelledby="headline">
 <p class="kind">Шиномонтаж на Васильевском острове</p>
 <h1 id="headline"><span>Шиномонтаж</span><span>по записи</span></h1>
-<p class="lead">Выберите день и свободное время для смены колёс.</p>
+<p class="lead">Выберите день, время и свободный пост для смены колёс.</p>
 <div class="info"><div><strong>20 минут</strong>на автомобиль</div><div><strong>2 места</strong>на каждое время</div></div>
 <p class="hours">Ежедневно с 9:00 до 21:00</p>
 </section>
 <section class="panel" id="booking" aria-labelledby="booking-title">
 <div class="panelHead"><h2 id="booking-title">Выберите время</h2><span class="demo">Демо</span></div>
+<section class="saved" id="saved" aria-labelledby="saved-title" hidden>
+<strong id="saved-title">Ваша демозапись</strong><p id="saved-details"></p>
+<button type="button" class="secondary" id="edit">Изменить время или пост</button>
+</section>
 <fieldset><legend id="day-legend">Дата</legend><div class="days" id="days"></div></fieldset>
 <fieldset><legend>Время по Москве</legend><div class="periods" id="periods"></div><div class="slots" id="slots"></div></fieldset>
+<fieldset id="bay-field" hidden><legend>Рабочее место</legend><div class="bayList" id="bays"></div></fieldset>
 <div class="bookingFooter">
 <p class="selected" id="selection" role="status">Выберите свободное время</p>
 <button type="button" class="confirm" id="confirm" disabled>Подтвердить демозапись</button>
-<p class="note">Занятость показана для примера. Заявка в шиномонтаж не отправляется.</p>
+<button type="button" class="secondary" id="cancel" hidden>Отменить изменения</button>
+<p class="note">Занятость условная. Демозапись действует до обновления страницы и не отправляется в шиномонтаж.</p>
 </div>
 <noscript><p>Для выбора даты и времени включите JavaScript.</p></noscript>
 </section>
@@ -90,7 +101,7 @@ dialog .close{margin-top:4px;width:100%}
 <footer class="siteEnd"><span translate="no">Tirex</span> · Санкт-Петербург</footer>
 </div>
 <dialog id="result" aria-labelledby="result-title">
-<h2 id="result-title">Демозапись создана</h2>
+<h2 id="result-title"></h2>
 <p id="receipt"></p><p class="note">Это пример подтверждения. Tirex заявку не получил.</p>
 <form method="dialog"><button class="close">Закрыть</button></form>
 </dialog>
@@ -103,6 +114,13 @@ const selection = document.querySelector('#selection');
 const confirm = document.querySelector('#confirm');
 const result = document.querySelector('#result');
 const receipt = document.querySelector('#receipt');
+const resultTitle = document.querySelector('#result-title');
+const saved = document.querySelector('#saved');
+const savedDetails = document.querySelector('#saved-details');
+const edit = document.querySelector('#edit');
+const cancel = document.querySelector('#cancel');
+const bayField = document.querySelector('#bay-field');
+const bays = document.querySelector('#bays');
 const moscow = { timeZone: 'Europe/Moscow' };
 const dayNumber = new Intl.DateTimeFormat('ru-RU', { ...moscow, day: 'numeric' });
 const weekday = new Intl.DateTimeFormat('ru-RU', { ...moscow, weekday: 'short' });
@@ -116,13 +134,29 @@ const schedule = Array.from({ length: 5 }, (_, dayIndex) => ({
   periods: periodStarts.map((start, periodIndex) =>
     Array.from({ length: 12 }, (_, slotIndex) => ({
       time: clock.format((start + slotIndex * 20) * 60000),
-      places: samples[(slotIndex + dayIndex + periodIndex) % samples.length],
+      freeBays: Array.from(
+        { length: samples[(slotIndex + dayIndex + periodIndex) % samples.length] },
+        (_, index) => (index + slotIndex + dayIndex + periodIndex) % 2 + 1,
+      ).sort(),
     })),
   ),
 }));
 let selectedDay = 0;
 let selectedPeriod = 0;
 let selectedTime = null;
+let selectedBay = null;
+let booking = null;
+let editing = false;
+
+function availableBays(appointment) {
+  return appointment.freeBays.filter(bay =>
+    editing || booking?.appointment !== appointment || booking.bay !== bay,
+  );
+}
+
+function describe(date, appointment, bay) {
+  return fullDay.format(date) + ', ' + appointment.time + (bay ? ' · пост ' + bay : '');
+}
 
 function choice(primary, secondary, accessibleName) {
   const button = document.createElement('button');
@@ -144,25 +178,49 @@ function pressOnly(container, active) {
 
 function updateSelection() {
   selection.textContent = selectedTime
-    ? fullDay.format(schedule[selectedDay].date) + ', ' + selectedTime.time
+    ? describe(schedule[selectedDay].date, selectedTime, selectedBay)
     : 'Выберите свободное время';
-  confirm.disabled = !selectedTime;
+  confirm.textContent = editing ? 'Сохранить изменения' : 'Подтвердить демозапись';
+  confirm.disabled = !selectedTime || !selectedBay || (Boolean(booking) && !editing);
+}
+
+function renderBays() {
+  bays.replaceChildren();
+  bayField.hidden = !selectedTime;
+  const availability = selectedTime ? availableBays(selectedTime) : [];
+  if (!selectedTime) return;
+  for (const bay of [1, 2]) {
+    const free = availability.includes(bay);
+    const button = choice('Пост ' + bay, free ? 'Свободен' : 'Занят', 'Пост ' + bay + (free ? ', свободен' : ', занят'));
+    button.disabled = !free;
+    button.setAttribute('aria-pressed', String(bay === selectedBay));
+    button.addEventListener('click', () => {
+      selectedBay = bay;
+      pressOnly(bays, button);
+      updateSelection();
+    });
+    bays.append(button);
+  }
 }
 
 function renderTimes() {
   slots.replaceChildren();
   for (const appointment of schedule[selectedDay].periods[selectedPeriod]) {
-    const places = ['Занято', '1 место', '2 места'][appointment.places];
+    const count = availableBays(appointment).length;
+    const places = ['Занято', '1 место', '2 места'][count];
     const button = choice(appointment.time, places, appointment.time + ', ' + places);
-    button.disabled = appointment.places === 0;
-    button.setAttribute('aria-pressed', 'false');
+    button.disabled = count === 0;
+    button.setAttribute('aria-pressed', String(appointment === selectedTime));
     button.addEventListener('click', () => {
       selectedTime = appointment;
+      selectedBay = null;
       pressOnly(slots, button);
+      renderBays();
       updateSelection();
     });
     slots.append(button);
   }
+  renderBays();
   updateSelection();
 }
 
@@ -173,6 +231,7 @@ for (const [index, day] of schedule.entries()) {
     if (selectedDay === index) return;
     selectedDay = index;
     selectedTime = null;
+    selectedBay = null;
     pressOnly(days, button);
     month.textContent = 'Дата · ' + monthName.format(day.date);
     renderTimes();
@@ -190,21 +249,54 @@ for (const [index, start] of periodStarts.entries()) {
     if (selectedPeriod === index) return;
     selectedPeriod = index;
     selectedTime = null;
+    selectedBay = null;
     pressOnly(periods, button);
     renderTimes();
   });
   periods.append(button);
 }
 
-confirm.addEventListener('click', () => {
-  if (!selectedTime || selectedTime.places === 0) return;
-  receipt.textContent = fullDay.format(schedule[selectedDay].date) + ', ' + selectedTime.time + ' · Одоевского, 10 лит. А';
-  selectedTime.places -= 1;
+function finishEditing() {
+  editing = false;
   selectedTime = null;
+  selectedBay = null;
+  edit.disabled = false;
+  cancel.hidden = true;
   renderTimes();
+}
+
+edit.addEventListener('click', () => {
+  if (!booking) return;
+  editing = true;
+  selectedDay = booking.day;
+  selectedPeriod = booking.period;
+  selectedTime = booking.appointment;
+  selectedBay = booking.bay;
+  pressOnly(days, days.children[selectedDay]);
+  pressOnly(periods, periods.children[selectedPeriod]);
+  month.textContent = 'Дата · ' + monthName.format(schedule[selectedDay].date);
+  edit.disabled = true;
+  cancel.hidden = false;
+  renderTimes();
+  slots.querySelector('[aria-pressed="true"]')?.focus();
+});
+
+cancel.addEventListener('click', () => {
+  finishEditing();
+  edit.focus();
+});
+
+confirm.addEventListener('click', () => {
+  if (confirm.disabled || !selectedTime || !availableBays(selectedTime).includes(selectedBay)) return;
+  resultTitle.textContent = editing ? 'Демозапись изменена' : 'Демозапись создана';
+  booking = { day: selectedDay, period: selectedPeriod, appointment: selectedTime, bay: selectedBay };
+  savedDetails.textContent = describe(schedule[booking.day].date, booking.appointment, booking.bay);
+  saved.hidden = false;
+  receipt.textContent = savedDetails.textContent + ' · Одоевского, 10 лит. А';
+  finishEditing();
   result.showModal();
 });
-result.addEventListener('close', () => slots.querySelector('button:not(:disabled)')?.focus());
+result.addEventListener('close', () => edit.focus());
 month.textContent = 'Дата · ' + monthName.format(schedule[selectedDay].date);
 renderTimes();
 </script>

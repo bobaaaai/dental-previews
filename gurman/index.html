@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Гурман на Гороховой — макет кафе</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7eedc;color:#352028;font:16px/1.5 'Golos Text',Arial,sans-serif}a{color:inherit}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #33764d;outline-offset:3px}.wrap{width:min(1200px,calc(100% - 88px));margin:auto}header{border-bottom:1px solid #d5c3b4}.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font:600 25px/1 Lora,Georgia,serif;text-decoration:none}.tag{color:#65545a;font-size:13px}.hero{padding:42px 0 46px;display:grid;grid-template-columns:1fr .95fr;gap:clamp(23px,5vw,71px);align-items:center}.where{color:#793744;font-size:15px;margin:0 0 16px}.hero h1{font:500 clamp(54px,8.5vw,125px)/.95 Lora,Georgia,serif;letter-spacing:-.08em;margin:0 0 21px}.hero h1 span{display:block;font-size:.57em;letter-spacing:-.06em;line-height:1.1;margin-top:8px}.hero .lead{max-width:33ch;color:#5d4850;margin:0 0 23px;font-size:clamp(16px,1.8vw,22px)}.hero figure{margin:0;position:relative}.hero img{width:100%;display:block;aspect-ratio:1.24;object-fit:cover;background:#713d48;border-radius:48% 48% 3px 3px}.hero figcaption{color:#654a51;font-size:12px;margin:6px 0 0;text-align:right}.actions{display:flex;gap:9px;flex-wrap:wrap}.button{background:#722e43;color:#fff4e2;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:46px;padding:9px 16px;font-weight:700;border-radius:4px;border:1px solid #722e43}.button.ghost{color:#722e43;background:transparent}.menuBand{background:#e8c6b8;border-block:1px solid #c9ab9b}.lower{display:grid;grid-template-columns:1.07fr .93fr;gap:clamp(24px,8vw,93px);padding:43px 0 48px}h2{font:600 clamp(30px,5vw,51px)/1.1 Lora,Georgia,serif;letter-spacing:-.055em;margin:0 0 17px}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 11px}.filters button{border:1px solid #873e51;color:#592235;background:transparent;min-height:42px;padding:6px 12px;border-radius:99px}.filters button[aria-pressed=true]{background:#722e43;color:#fff4e2}.dishes{list-style:none;padding:0;margin:0;border-top:1px solid #ac8b80}.dishes li{border-bottom:1px solid #ac8b80;padding:11px 0;display:flex;justify-content:space-between;gap:12px;font-weight:600}.price{white-space:nowrap;font-variant-numeric:tabular-nums}.note{font-size:13px;color:#60444a}.visit{background:#f7eedc;padding:22px;border-radius:5px;align-self:start}.visit p{margin:0 0 12px}.visit .button{margin-top:5px}footer{padding:17px 0;color:#60444a;font-size:13px}@media(max-width:740px){.wrap{width:calc(100% - 34px)}.hero,.lower{grid-template-columns:1fr;gap:24px}.hero{padding:29px 0 27px}.hero h1{font-size:clamp(58px,15vw,91px)}.hero img{aspect-ratio:1.56}.nav{min-height:58px}.lower{padding:34px 0}.visit{padding:19px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="#">Гурман</a><span class="tag">Демо для кафе</span></div></header>
+<main><section class="wrap hero"><div><p class="where">Санкт-Петербург · Открыто круглосуточно</p><h1>Гурман <span>на Гороховой</span></h1><p class="lead">Хинкали, хачапури и сытные горячие блюда у Сенной площади.</p><div class="actions"><a class="button" href="#menu">Смотреть меню</a><a class="button ghost" href="#visit">Как найти</a></div></div><figure><img src="hero.webp" alt="Иллюстрация к макету: обед в кафе" fetchpriority="high"><figcaption>Иллюстрация для макета</figcaption></figure></section>
+<div class="menuBand"><div class="wrap lower"><section id="menu"><h2>Меню</h2><div class="filters" aria-label="Категории меню"><button type="button" data-menu="hot" aria-pressed="true">Горячее</button><button type="button" data-menu="baked" aria-pressed="false">Хачапури</button><button type="button" data-menu="soup" aria-pressed="false">Супы</button></div><ul id="dishes" class="dishes" aria-live="polite"></ul><p class="note">Примеры позиций и цен из карточки кафе. Перед запуском их можно сверить с актуальным меню.</p></section>
+<section class="visit" id="visit"><h2>В гости</h2><p>Гороховая улица, 41<br>Санкт-Петербург</p><p>Круглосуточно</p><p><a href="tel:+79215849494">+7 921 584-94-94</a></p><a class="button" href="https://yandex.com/maps/org/gourmet/135688234854/" rel="noreferrer">Показать на карте</a></section></div></div></main>
+<footer><div class="wrap">Концепция мобильной страницы кафе «Гурман»</div></footer>
+<script>
+const menu={hot:[['Хинкали','450 ₽'],['Казан-кебаб','620 ₽'],['Плов комбо','650 ₽']],baked:[['Хачапури по-аджарски','480 ₽'],['Хачапури по-мегрельски','520 ₽']],soup:[['Шурпа с говядиной','420 ₽'],['Куриный суп с лапшой','350 ₽']]};
+const tabs=[...document.querySelectorAll('[data-menu]')];
+const dishes=document.querySelector('#dishes');
+function show(key){
+  tabs.forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.menu===key)));
+  dishes.replaceChildren(...menu[key].map(([name,value])=>{
+    const row=document.createElement('li');
+    const label=document.createElement('span');
+    const price=document.createElement('span');
+    label.textContent=name;
+    price.textContent=value;
+    price.className='price';
+    row.append(label,price);
+    return row;
+  }));
+}
+tabs.forEach(tab=>tab.addEventListener('click',()=>show(tab.dataset.menu)));
+show('hot');
+</script></body></html>
