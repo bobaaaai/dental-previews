@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#401b28">
+  <title>Винил и кофе · Малая Садовая, 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;700&family=Old+Standard+TT&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7ead6;
+      --wine: #401b28;
+      --accent: #ffce92;
+      --line: #d3bda9;
+      font: 16px/1.5 "Golos Text", Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--wine); }
+    h1, h2 { font-family: "Old Standard TT", Georgia, serif; font-weight: 400; }
+    a { color: inherit; text-underline-offset: .25em; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    .wrap { width: min(1280px, calc(100% - 88px)); margin-inline: auto; }
+    .top {
+      min-height: 69px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: .95rem; font-weight: 700; }
+    .record {
+      width: 23px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--paper) 0 8%, var(--wine) 9% 25%, var(--paper) 26% 30%, var(--wine) 31% 51%, var(--paper) 52% 56%, var(--wine) 57%);
+    }
+    nav { display: flex; gap: clamp(14px, 3vw, 42px); font-size: .875rem; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+      background: var(--wine);
+      color: var(--paper);
+    }
+    .intro {
+      display: grid;
+      align-content: center;
+      justify-items: start;
+      padding: clamp(32px, 6vw, 88px);
+    }
+    .intro p { margin: 0; }
+    h1 { margin: 24px 0 16px; font-size: clamp(3.8rem, 7.7vw, 7rem); line-height: .87; letter-spacing: -.075em; }
+    .lead { max-width: 24ch; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+    .pill { display: inline-block; margin-top: 30px; padding: 11px 20px; border-radius: 50px; background: var(--accent); color: var(--wine); font-size: .94rem; font-weight: 700; text-decoration: none; }
+    .pill:hover { background: var(--paper); }
+    .hero img { display: block; width: 100%; height: 100%; min-height: 480px; object-fit: cover; background: #72443d; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 76px); padding: 48px 0 64px; }
+    .details > section { border-top: 1px solid var(--line); padding-top: 16px; }
+    h2 { margin: 0 0 8px; font-size: clamp(2.15rem, 4vw, 3.3rem); line-height: 1.05; letter-spacing: -.055em; }
+    .details p { margin: 0 0 13px; max-width: 37ch; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 700; }
+
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 28px); }
+      .top { min-height: 62px; }
+      .brand { gap: 8px; }
+      .record { width: 18px; }
+      .hero, .details { grid-template-columns: minmax(0, 1fr); }
+      .intro { padding: 34px 25px; }
+      .hero img { height: auto; aspect-ratio: 1.35; min-height: 0; }
+      .details { padding: 32px 0 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="top wrap">
+    <span class="brand"><span class="record" aria-hidden="true"></span>Винил и кофе</span>
+    <nav aria-label="Навигация">
+      <a href="#menu">Меню</a>
+      <a href="#visit">Как найти</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p>Кофейня на Малой Садовой</p>
+        <h1 id="title">Винил<br>и кофе</h1>
+        <p class="lead">Кофе и вафли в домике во дворе.</p>
+        <a class="pill" href="https://yandex.ru/maps/org/vinil_i_kofe/80482151854/">Открыть на карте</a>
+      </div>
+      <img src="hero.webp" alt="Вафля с ягодами, чашка кофе и виниловая пластинка">
+    </section>
+    <div class="details">
+      <section id="menu">
+        <h2>Кофе и вафли</h2>
+        <p>Классический кофе, сезонные напитки и вафли со сладкими и сытными начинками.</p>
+        <a href="https://t.me/vinyl_and_coffee">Новинки в Telegram</a>
+      </section>
+      <section id="visit">
+        <h2>Как найти</h2>
+        <p>Санкт-Петербург, Малая Садовая улица, 4. Ищите домик во дворе.</p>
+        <div class="links">
+          <a href="https://yandex.ru/maps/org/vinil_i_kofe/80482151854/">Открыть на карте</a>
+          <a href="tel:+79218755740">Позвонить</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
